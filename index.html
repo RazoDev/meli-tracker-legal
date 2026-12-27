@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Política de Privacidad — ML Tracker</title>
+  <title>Política de Privacidad — Meli Tracker</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -67,7 +67,7 @@
 <body>
   <main>
     <h1>Política de Privacidad — Meli Tracker</h1>
-    <p class="updated">Última actualización: 6 de diciembre de 2026</p>
+    <p class="updated">Última actualización: 26 de diciembre de 2026</p>
 
     <div class="box">
       <strong>Resumen:</strong> Meli Tracker no recopila datos personales, cuentas, cookies ni historial de navegación asociado a usuarios. Solo procesa de forma anónima el identificador público del producto (<code>MLM</code>) y el precio actual visible en Mercado Libre México para mostrar el historial compartido de precios. El buscador de opiniones funciona exclusivamente de forma local en tu navegador.
@@ -79,7 +79,8 @@
       <li><strong>Identificador público del producto:</strong> código de publicación (por ejemplo, <code>MLM123456789</code>).</li>
       <li><strong>Precio actual público:</strong> el precio en pesos mexicanos (MXN) mostrado en la publicación.</li>
     </ul>
-    <p>En una página de producto también se consideran las tarjetas de productos relacionados que ya están cargadas en la página. Estos datos se envían de forma anónima a nuestra base de datos en Supabase para registrar el precio del día si aún no existe un registro para ese producto y fecha. No se fuerza la carga de productos adicionales mediante scroll.</p>
+    <p>En una página de producto también se consideran las tarjetas de productos relacionados que ya están cargadas en la página. Estos datos se envían a nuestra base de datos en Supabase para registrar el precio diario y actualizar el resumen de observaciones (primer precio, mínimo, último precio y hora). No se fuerza la carga de productos adicionales mediante scroll.</p>
+    <p>Si activas alertas, la extensión consulta periódicamente en Supabase los IDs públicos de hasta 15 productos seguidos para obtener su última observación compartida. No consulta la API ni descarga páginas de Mercado Libre en segundo plano. Las alertas solo pueden detectar cambios que hayan sido observados por la extensión en alguna página compatible; si no hay una observación reciente, no se genera una alerta basada en datos antiguos.</p>
     <p>Además, cuando abres el modal de opiniones de un producto (<code>www.mercadolibre.com.mx/noindex/catalog/reviews/*</code>), la extensión lee las reseñas ya cargadas en tu pantalla únicamente en memoria local para permitirte filtrarlas y resaltar palabras clave. <strong>Nunca se envían reseñas ni búsquedas de comentarios a Supabase ni a ningún servidor externo.</strong></p>
 
     <h2>2. Información que NO recopilamos</h2>
@@ -87,17 +88,18 @@
       <li>No recopilamos nombre, correo electrónico, contraseñas, direcciones ni datos de pago.</li>
       <li>No leemos cookies de sesión ni información de tu cuenta de Mercado Libre.</li>
       <li>No recopilamos ni enviamos el contenido de las opiniones ni tus búsquedas dentro de ellas.</li>
-      <li>No asociamos los productos consultados con un perfil o identificador de usuario.</li>
+      <li>No asociamos los productos consultados con una cuenta o perfil de usuario. Para consultar las alertas, los IDs seguidos se envían a Supabase, pero la lista, los objetivos y el estado de las notificaciones no se guardan en el servidor.</li>
       <li>No utilizamos rastreadores publicitarios ni vendemos información a terceros.</li>
     </ul>
 
     <h2>3. Almacenamiento local</h2>
-    <p>La extensión utiliza <code>chrome.storage.local</code> exclusivamente para almacenar en tu navegador una caché temporal (15 minutos) del historial de precios de los productos que visitas y un listado temporal de los códigos <code>MLM</code> ya indexados durante el día, incluidos los productos relacionados cargados en la página. El listado se reinicia al cambiar la fecha en México para permitir registrar el siguiente precio diario. Esto reduce peticiones repetidas; Supabase evita crear más de un registro para el mismo producto y fecha. Puedes eliminar estos datos en cualquier momento desinstalando la extensión o borrando los datos de extensiones en Chrome.</p>
+    <p>La extensión utiliza <code>chrome.storage.local</code> para almacenar en tu navegador una caché temporal (15 minutos), un listado diario de los códigos <code>MLM</code> ya indexados y hasta 15 alertas (producto, URL, precio de referencia u objetivo y estado de notificación). La lista y los objetivos no se sincronizan con una cuenta ni se guardan en Supabase. Puedes eliminarlos desde el popup o borrar los datos de la extensión en Chrome.</p>
 
     <h2>4. Uso de los datos</h2>
     <p>La información pública de precios se utiliza únicamente para:</p>
     <ul>
       <li>Mostrar el precio mínimo, promedio, máximo, veredicto de oferta y la gráfica de evolución dentro de las publicaciones de Mercado Libre México.</li>
+      <li>Consultar observaciones compartidas recientes para detectar bajadas respecto al precio de referencia o al objetivo que configuraste.</li>
       <li>Mantener métricas agregadas anónimas del total de consultas diarias al servicio (sin direcciones IP ni identificadores personales).</li>
     </ul>
 
@@ -110,5 +112,3 @@
     <h2>7. Contacto</h2>
     <p>Si tienes preguntas sobre esta Política de Privacidad, puedes escribir a: <a href="mailto:razodev@gmail.com">razodev@gmail.com</a>.</p>
   </main>
-</body>
-</html>
